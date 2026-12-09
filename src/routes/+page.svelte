@@ -40,7 +40,7 @@
         if (s.includes("noctalia")) return "\uf186";
         if (s.includes("foot")) return "\uf489";
         if (s.includes("keyboard")) return "\uf11c";
-        if (s.includes("pi-agent")) return "\ue22c";
+        if (s.includes("omp")) return "\ue22c";
         return "\uf121";
     }
     function skillColor(skill: string): string {
@@ -63,7 +63,7 @@
         if (s.includes("noctalia")) return "var(--magenta)";
         if (s.includes("foot")) return "var(--green)";
         if (s.includes("keyboard")) return "var(--orange)";
-        if (s.includes("pi-agent") || s.includes("pi agent")) return "var(--magenta)";
+        if (s.includes("omp")) return "var(--magenta)";
         return "var(--fg)";
     }
 </script>
@@ -110,10 +110,26 @@
                 </div>
                 <div class="project-links">
                     {#if project.url}
-                        <a class="alt-link" href={project.url} rel="noopener noreferrer" aria-label="GitHub: {project.name}"><span class="nf" aria-hidden="true">{iconChar("github")}</span> <span>GitHub</span></a>
+                        <a
+                            class="alt-link"
+                            href={project.url}
+                            rel="noopener noreferrer"
+                            aria-label="GitHub: {project.name}"
+                            ><span class="nf" aria-hidden="true"
+                                >{iconChar("github")}</span
+                            > <span>GitHub</span></a
+                        >
                     {/if}
                     {#if project.codeberg}
-                        <a class="alt-link" href={project.codeberg} rel="noopener noreferrer" aria-label="Codeberg: {project.name}"><span class="nf" aria-hidden="true">{iconChar("codeberg")}</span> <span>Codeberg</span></a>
+                        <a
+                            class="alt-link"
+                            href={project.codeberg}
+                            rel="noopener noreferrer"
+                            aria-label="Codeberg: {project.name}"
+                            ><span class="nf" aria-hidden="true"
+                                >{iconChar("codeberg")}</span
+                            > <span>Codeberg</span></a
+                        >
                     {/if}
                 </div>
                 <p>{project.desc}</p>
